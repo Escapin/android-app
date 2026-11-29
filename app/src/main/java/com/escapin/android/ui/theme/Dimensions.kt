@@ -39,6 +39,8 @@ object Elevation {
 object BorderWidth {
     val thin = 1.dp
     val focus = 2.dp            // input focus
+    val avatar = 3.dp           // bordure blanche de l'avatar XL (profil)
+    val spinner = 2.dp          // trait du spinner des boutons en loading
 }
 
 object Sizes {
@@ -53,6 +55,7 @@ object Sizes {
     val textField = 56.dp
     val searchBar = 48.dp
     val chip = 28.dp
+    val chipDot = 8.dp          // point de couleur des chips Filter (Mes Pins / Amis / Custom)
 
     // icônes
     val iconS = 16.dp
