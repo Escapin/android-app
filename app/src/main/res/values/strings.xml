@@ -5,4 +5,30 @@
     <string name="text_field_show_password">Afficher le mot de passe</string>
     <string name="text_field_hide_password">Masquer le mot de passe</string>
     <string name="text_field_default_error">Saisie invalide</string>
+
+    <!-- Auth (connexion / inscription) -->
+    <string name="auth_tab_sign_in">Connexion</string>
+    <string name="auth_tab_sign_up">Inscription</string>
+    <string name="auth_email_label">Email</string>
+    <string name="auth_password_label">Mot de passe</string>
+    <string name="auth_or">OU</string>
+    <string name="auth_google">Continuer avec Google</string>
+    <string name="auth_facebook">Continuer avec Facebook</string>
+    <!-- ID client OAuth de type « Application Web » (Google Cloud Console > Identifiants). -->
+    <string name="google_web_client_id" translatable="false">356022938722-r58qelahb74pu4lshm6pgta4qap7f0qu.apps.googleusercontent.com</string>
+    <string name="auth_google_success">Connecté en tant que %1$s</string>
+    <string name="auth_google_error">Connexion Google impossible : %1$s</string>
+    <string name="auth_github">Continuer avec GitHub</string>
+    <!-- Client ID de l'OAuth App GitHub (Settings > Developer settings > OAuth Apps). -->
+    <string name="github_client_id" translatable="false">REMPLACER_PAR_TON_GITHUB_CLIENT_ID</string>
+    <string name="auth_github_success">Code GitHub reçu, prêt à être envoyé au backend</string>
+    <string name="auth_github_error">Connexion GitHub impossible : %1$s</string>
+
+    <!-- Connexion -->
+    <string name="sign_in_title">Content de te revoir !</string>
+    <string name="sign_in_subtitle">Tes pins t’attendent là où tu les as laissés</string>
+    <string name="sign_in_forgot_password">Mot de passe oublié ?</string>
+    <string name="sign_in_submit">Se connecter</string>
+    <string name="sign_in_no_account">Pas encore de compte ?</string>
+    <string name="sign_in_sign_up">S’inscrire</string>
 </resources>

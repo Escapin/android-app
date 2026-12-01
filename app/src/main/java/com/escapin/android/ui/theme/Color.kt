@@ -21,10 +21,17 @@ private object Palette {
     val Blue100   = Color(0xFFD6E2F5)
     val Blue700   = Color(0xFF3B4CC0)
     val Cream     = Color(0xFFFFF4E8)
+    val Cream50   = Color(0xFFFFFAF2)
+    val Peach200  = Color(0xFFF6DFCB)
     val Red600    = Color(0xFFDC2626)
     val Green600  = Color(0xFF2E8B3A)
     val Sky500    = Color(0xFF29A3E0)
     val Facebook  = Color(0xFF1877F2)
+    val GitHub    = Color(0xFF24292F)
+    val GoogleBlue   = Color(0xFF4285F4)
+    val GoogleRed    = Color(0xFFEA4335)
+    val GoogleYellow = Color(0xFFFBBC05)
+    val GoogleGreen  = Color(0xFF34A853)
 }
 
 // ─── 2. RÔLES ───────────────────────────────────────────────
@@ -36,18 +43,23 @@ data class AppColors(
     val accent: Color,
     val onAccent: Color,
     val background: Color,
+    val backgroundWarm: Color,
     val ink: Color,
     val textSecondary: Color,
     val surface: Color,
     val secondaryContainer: Color,
     val onSecondaryContainer: Color,
     val navBar: Color,
+    val containerWarm: Color,
     val border: Color,
+    val borderWarm: Color,
     val divider: Color,
     val disabled: Color,
     val onDisabled: Color,
     val error: Color,
     val facebook: Color,
+    val google: List<Color>,
+    val github: Color,
     val pinMine: Color,
     val pinFriends: Color,
     val pinCustom: Color,
@@ -61,18 +73,24 @@ val LightAppColors = AppColors(
     accent = Palette.Yellow400,
     onAccent = Palette.Navy900,
     background = Palette.White,
+    backgroundWarm = Palette.Cream50,
     ink = Palette.Navy900,
     textSecondary = Palette.Gray500,
-    surface = Palette.Blue50,
+    surface = Palette.White,
     secondaryContainer = Palette.Blue100,
     onSecondaryContainer = Palette.Blue700,
     navBar = Palette.Cream,
+    containerWarm = Palette.Cream,
     border = Palette.Gray300,
+    borderWarm = Palette.Peach200,
     divider = Palette.Gray200,
     disabled = Palette.Gray200,
     onDisabled = Palette.Gray500,
     error = Palette.Red600,
     facebook = Palette.Facebook,
+    // Ordre d'un sweepGradient (départ à droite, sens horaire) : bleu, vert, jaune, rouge, bleu.
+    github = Palette.GitHub,
+    google = listOf(Palette.GoogleBlue, Palette.GoogleGreen, Palette.GoogleYellow, Palette.GoogleRed, Palette.GoogleBlue),
     pinMine = Palette.Yellow400,
     pinFriends = Palette.Green600,
     pinCustom = Palette.Sky500,
