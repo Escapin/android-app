@@ -12,6 +12,7 @@ import com.escapin.android.data.auth.GitHubSignInResult
 import com.escapin.android.data.auth.GoogleSignInResult
 import com.escapin.android.data.auth.signInWithGoogle
 import com.escapin.android.ui.screens.auth.SignInScreen
+import com.escapin.android.ui.screens.map.MapScreen
 import com.escapin.android.ui.theme.AppTheme
 import kotlinx.coroutines.launch
 
@@ -22,6 +23,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             val scope = rememberCoroutineScope()
             AppTheme {
+                // MapScreen()
+
                 // TEMPORAIRE : écran de connexion seul, callbacks à brancher avec la navigation.
                 SignInScreen(
                     onSignIn = { _, _ -> },
