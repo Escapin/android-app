@@ -19,7 +19,7 @@
     <string name="map_location_denied">Autorise la localisation pour te centrer sur la carte</string>
     <string name="map_location_unavailable">Position introuvable. Vérifie que la localisation du téléphone est activée.</string>
     <string name="map_add_pin">Ajouter un pin</string>
-    <string name="map_pin_meta">%1$s • %2$s</string>
+    <string name="map_pin_meta">%1$s, %2$s</string>
     <string name="map_pin_like">Ajouter aux favoris</string>
     <string name="map_pin_unlike">Retirer des favoris</string>
     <plurals name="map_pin_photos">
