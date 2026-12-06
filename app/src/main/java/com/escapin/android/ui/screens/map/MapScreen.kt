@@ -34,6 +34,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -72,7 +73,10 @@ import kotlin.math.floor
 import kotlin.math.max
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import org.maplibre.compose.camera.CameraFit
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.CameraUpdate
@@ -94,15 +98,18 @@ import org.maplibre.spatialk.geojson.BoundingBox
 import org.maplibre.spatialk.geojson.Position
 
 private const val MAP_STYLE_ASSET = "map_style.json" // Map style asset path
-private const val START_LATITUDE = 50.4108 // Temporary starting latitude (Charleroi)
-private const val START_LONGITUDE = 4.4446 // Temporary starting longitude (Charleroi)
-private const val START_ZOOM = 14.0 // Initial map zoom level
+private const val DEFAULT_LATITUDE = 50.0 // Default view latitude (Europe)
+private const val DEFAULT_LONGITUDE = 10.0 // Default view longitude (Europe)
+private const val DEFAULT_ZOOM = 3.5 // Default view zoom level
+private const val START_ZOOM = 14.0 // Zoom when starting on the user location
+private const val START_LOCATION_WAIT_MS = 3_000L // Max wait for the user location at startup
+private const val START_MAX_SPAN_DEG = 10.0 // Max spread of own pins to frame them at startup
 private const val PITCH_3D = 55.0 // Camera tilt angle in 3D mode
 private const val ZOOM_3D_MIN = 16.0 // Minimum zoom when enabling 3D mode
 private const val ZOOM_LOCATE_MIN = 16.0 // Minimum zoom when centering on user location
 private const val NORTH_TOLERANCE_DEG = 0.5 // Bearing tolerance before showing north button
-private const val CLUSTER_SAME_SPOT_DEG = 0.0005 // Threshold for nearly identical pin coordinates
-private const val CLUSTER_SAME_SPOT_ZOOM = 17.5 // Zoom target when pins share the same spot
+private const val SAME_SPOT_DEG = 0.0005 // Threshold for nearly identical pin coordinates
+private const val SAME_SPOT_ZOOM = 17.5 // Zoom target when pins share the same spot
 private const val LOCATE_TIMEOUT_MS = 10_000L // Timeout waiting for initial user location
 private val Building3DColor = Color(0xFFEBD3BC) // Extruded building fill color
 
@@ -136,8 +143,8 @@ fun MapScreen(
     val mapState = rememberMapState(
         baseStyle = BaseStyle.Json(styleJson),
         initialCameraPosition = CameraPosition(
-            center = Position(longitude = START_LONGITUDE, latitude = START_LATITUDE),
-            zoom = START_ZOOM,
+            center = Position(longitude = DEFAULT_LONGITUDE, latitude = DEFAULT_LATITUDE),
+            zoom = DEFAULT_ZOOM,
         ),
     ) {
         // Extruded buildings sit below labels and stay hidden until 3D mode is enabled
@@ -216,32 +223,34 @@ fun MapScreen(
         scope.launch { mapState.animateCamera(CameraUpdate(bearing = 0.0)) }
     }
 
+    // Frame the camera on these pins, or zoom straight in when they share a spot
+    suspend fun frameOnPins(targets: List<MapPin>) {
+        val west = targets.minOf { it.longitude }
+        val east = targets.maxOf { it.longitude }
+        val south = targets.minOf { it.latitude }
+        val north = targets.maxOf { it.latitude }
+        if (east - west < SAME_SPOT_DEG && north - south < SAME_SPOT_DEG) {
+            mapState.animateCamera(
+                CameraUpdate(
+                    center = Position(longitude = (west + east) / 2, latitude = (south + north) / 2),
+                    zoom = SAME_SPOT_ZOOM,
+                ),
+            )
+        } else {
+            mapState.animateCameraToBounds(
+                boundingBox = BoundingBox(west = west, south = south, east = east, north = north),
+                fit = CameraFit(
+                    bearing = mapState.cameraPosition.bearing,
+                    pitch = mapState.cameraPosition.pitch,
+                    fitPadding = DpPadding(left = 64.dp, top = 160.dp, right = 88.dp, bottom = 96.dp),
+                ),
+            )
+        }
+    }
+
     fun openCluster(cluster: MapItem.Cluster) {
         focusManager.clearFocus()
-        scope.launch {
-            val west = cluster.pins.minOf { it.longitude }
-            val east = cluster.pins.maxOf { it.longitude }
-            val south = cluster.pins.minOf { it.latitude }
-            val north = cluster.pins.maxOf { it.latitude }
-            // Zoom to a fixed level when pins are almost at the same coordinates
-            if (east - west < CLUSTER_SAME_SPOT_DEG && north - south < CLUSTER_SAME_SPOT_DEG) {
-                mapState.animateCamera(
-                    CameraUpdate(
-                        center = Position(longitude = cluster.longitude, latitude = cluster.latitude),
-                        zoom = CLUSTER_SAME_SPOT_ZOOM,
-                    ),
-                )
-            } else {
-                mapState.animateCameraToBounds(
-                    boundingBox = BoundingBox(west = west, south = south, east = east, north = north),
-                    fit = CameraFit(
-                        bearing = mapState.cameraPosition.bearing,
-                        pitch = mapState.cameraPosition.pitch,
-                        fitPadding = DpPadding(left = 64.dp, top = 160.dp, right = 88.dp, bottom = 96.dp),
-                    ),
-                )
-            }
-        }
+        scope.launch { frameOnPins(cluster.pins) }
     }
 
     fun toggle3d() {
@@ -263,22 +272,7 @@ fun MapScreen(
     fun fitAllPins() {
         if (visiblePins.isEmpty()) return
         focusManager.clearFocus()
-        scope.launch {
-            val box = BoundingBox(
-                west = visiblePins.minOf { it.longitude },
-                south = visiblePins.minOf { it.latitude },
-                east = visiblePins.maxOf { it.longitude },
-                north = visiblePins.maxOf { it.latitude },
-            )
-            mapState.animateCameraToBounds(
-                boundingBox = box,
-                fit = CameraFit(
-                    bearing = mapState.cameraPosition.bearing,
-                    pitch = mapState.cameraPosition.pitch,
-                    fitPadding = DpPadding(left = 48.dp, top = 160.dp, right = 72.dp, bottom = 96.dp),
-                ),
-            )
-        }
+        scope.launch { frameOnPins(visiblePins) }
     }
 
     fun locate() {
@@ -305,6 +299,30 @@ fun MapScreen(
                 Toast.makeText(context, R.string.map_location_unavailable, Toast.LENGTH_LONG).show()
             }
         }
+    }
+
+    // Start on the user location if already accessible, otherwise on own pins (no permission prompt)
+    LaunchedEffect(Unit) {
+        val startCenter = mapState.cameraPosition.center
+        val position = if (userLocation.hasPermission) {
+            withTimeoutOrNull(START_LOCATION_WAIT_MS.milliseconds) {
+                snapshotFlow { userLocation.position }.filterNotNull().first()
+            }
+        } else {
+            null
+        }
+        // Do not override a map the user already moved while waiting
+        if (mapState.cameraPosition.center != startCenter) return@LaunchedEffect
+
+        if (position != null) {
+            mapState.animateCamera(CameraUpdate(center = position, zoom = START_ZOOM))
+            return@LaunchedEffect
+        }
+        val mine = pins.filter { it.type == PinType.Mine }
+        if (mine.isEmpty()) return@LaunchedEffect
+        val lonSpan = mine.maxOf { it.longitude } - mine.minOf { it.longitude }
+        val latSpan = mine.maxOf { it.latitude } - mine.minOf { it.latitude }
+        if (lonSpan < START_MAX_SPAN_DEG && latSpan < START_MAX_SPAN_DEG) frameOnPins(mine)
     }
 
     BackHandler(enabled = isSearching || selectedPin != null) {
