@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aiguille de boussole : moitié nord rouge, moitié sud grise. Couleurs fixes (pas de teinte). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M12,2L17,12L7,12Z" />
+    <path
+        android:fillColor="#9CA3AF"
+        android:pathData="M12,22L7,12L17,12Z" />
+</vector>
