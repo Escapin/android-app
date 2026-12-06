@@ -478,7 +478,6 @@ fun MapScreen(
                             Icon(
                                 painter = painterResource(R.drawable.ic_compass),
                                 contentDescription = null,
-                                tint = Color.Unspecified,
                                 modifier = Modifier
                                     .size(Sizes.iconL)
                                     .graphicsLayer {
