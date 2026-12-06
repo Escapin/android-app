@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Carte (écran d'accueil) -->
+    <string name="map_search_placeholder">Rechercher un lieu</string>
+    <string name="map_filter_mine">Mes Pins</string>
+    <string name="map_filter_friends">Amis</string>
+    <string name="map_filter_custom">Custom</string>
+    <string name="map_search_clear">Effacer la recherche</string>
+    <string name="map_search_empty">Aucun résultat</string>
+    <string name="map_ctl_3d_on">Passer en 3D</string>
+    <string name="map_ctl_3d_off">Repasser en 2D</string>
+    <string name="map_ctl_north">Remettre le nord en haut</string>
+    <plurals name="map_cluster_pins">
+        <item quantity="one">%d pin, appuie pour zoomer</item>
+        <item quantity="other">%d pins, appuie pour zoomer</item>
+    </plurals>
+    <string name="map_ctl_locate">Centrer sur ma position</string>
+    <string name="map_ctl_fit">Voir tous les pins</string>
+    <string name="map_location_denied">Autorise la localisation pour te centrer sur la carte</string>
+    <string name="map_location_unavailable">Position introuvable. Vérifie que la localisation du téléphone est activée.</string>
+    <string name="map_add_pin">Ajouter un pin</string>
+    <string name="map_pin_meta">%1$s • %2$s</string>
+    <string name="map_pin_like">Ajouter aux favoris</string>
+    <string name="map_pin_unlike">Retirer des favoris</string>
+    <plurals name="map_pin_photos">
+        <item quantity="one">%d photo</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
+
+    <!-- Barre de navigation -->
+    <string name="nav_map">Carte</string>
+    <string name="nav_memories">Souvenirs</string>
+    <string name="nav_friends">Amis</string>
+    <string name="nav_profile">Profil</string>
+</resources>
