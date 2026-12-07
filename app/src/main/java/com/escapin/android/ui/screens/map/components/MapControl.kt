@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -68,13 +69,23 @@ private fun MapControlPreview() {
             modifier = Modifier.padding(Spacing.m),
             verticalArrangement = Arrangement.spacedBy(Spacing.s),
         ) {
-            MapControl(contentDescription = "3D", onClick = {}, selected = true) {
+            MapControl(
+                contentDescription = stringResource(R.string.map_control_3d_on),
+                onClick = {},
+                selected = true,
+            ) {
                 Icon(painterResource(R.drawable.ic_3d), contentDescription = null, modifier = Modifier.size(Sizes.iconL))
             }
-            MapControl(contentDescription = "Centrer la carte", onClick = {}) {
+            MapControl(
+                contentDescription = stringResource(R.string.map_control_fit),
+                onClick = {}
+            ) {
                 Icon(painterResource(R.drawable.ic_fit_pins), contentDescription = null, modifier = Modifier.size(Sizes.iconL))
             }
-            MapControl(contentDescription = "Ma position", onClick = {}) {
+            MapControl(
+                contentDescription = stringResource(R.string.map_control_locate),
+                onClick = {}
+            ) {
                 Icon(painterResource(R.drawable.ic_locate), contentDescription = null, modifier = Modifier.size(Sizes.iconL))
             }
         }

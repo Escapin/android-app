@@ -110,7 +110,7 @@ private fun MapPinMarkerPreview() {
             PinType.entries.forEach { type ->
                 MapPinMarker(type = type, description = type.name, selected = false, onClick = {})
             }
-            MapPinMarker(type = PinType.Mine, description = "Sélectionné", selected = true, onClick = {})
+            MapPinMarker(type = PinType.Mine, description = PinType.Mine.name, selected = true, onClick = {})
         }
     }
 }

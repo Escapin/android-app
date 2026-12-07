@@ -472,7 +472,7 @@ fun MapScreen(
                         exit = fadeOut() + scaleOut(),
                     ) {
                         MapControl(
-                            contentDescription = stringResource(R.string.map_ctl_north),
+                            contentDescription = stringResource(R.string.map_control_north),
                             onClick = ::resetNorth,
                         ) {
                             Icon(
@@ -488,7 +488,7 @@ fun MapScreen(
                     }
                     MapControl(
                         contentDescription = stringResource(
-                            if (is3d) R.string.map_ctl_3d_off else R.string.map_ctl_3d_on,
+                            if (is3d) R.string.map_control_3d_off else R.string.map_control_3d_on,
                         ),
                         onClick = ::toggle3d,
                         selected = is3d,
@@ -500,7 +500,7 @@ fun MapScreen(
                         )
                     }
                     MapControl(
-                        contentDescription = stringResource(R.string.map_ctl_fit),
+                        contentDescription = stringResource(R.string.map_control_fit),
                         onClick = ::fitAllPins,
                     ) {
                         Icon(
@@ -510,7 +510,7 @@ fun MapScreen(
                         )
                     }
                     MapControl(
-                        contentDescription = stringResource(R.string.map_ctl_locate),
+                        contentDescription = stringResource(R.string.map_control_locate),
                         onClick = ::locate,
                     ) {
                         Icon(

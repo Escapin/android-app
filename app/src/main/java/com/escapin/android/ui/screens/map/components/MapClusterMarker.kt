@@ -16,11 +16,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.escapin.android.R
 import com.escapin.android.data.map.PinType
 import com.escapin.android.ui.theme.AppTheme
 import com.escapin.android.ui.theme.Elevation
@@ -29,6 +32,7 @@ import com.escapin.android.ui.theme.Spacing
 
 private val ClusterSize = 44.dp
 private val RingWidth = 3.dp
+private const val MAX_DISPLAYED_COUNT = 99
 
 /**
  * Groups of pins on the map
@@ -59,7 +63,11 @@ fun MapClusterMarker(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = if (count > 99) "99+" else count.toString(),
+            text = if (count > MAX_DISPLAYED_COUNT) {
+                stringResource(R.string.map_cluster_count_max, MAX_DISPLAYED_COUNT)
+            } else {
+                count.toString()
+            },
             style = AppTheme.typography.labelLarge,
             color = AppTheme.colors.ink,
         )
@@ -74,9 +82,24 @@ private fun MapClusterMarkerPreview() {
             modifier = Modifier.padding(Spacing.m),
             horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
-            MapClusterMarker(count = 3, type = PinType.Mine, description = "3 pins", onClick = {})
-            MapClusterMarker(count = 12, type = PinType.Friends, description = "12 pins", onClick = {})
-            MapClusterMarker(count = 140, type = null, description = "140 pins", onClick = {})
+            MapClusterMarker(
+                count = 3,
+                type = PinType.Mine,
+                description = pluralStringResource(R.plurals.map_cluster_pins, 3, 3),
+                onClick = {},
+            )
+            MapClusterMarker(
+                count = 12,
+                type = PinType.Friends,
+                description = pluralStringResource(R.plurals.map_cluster_pins, 12, 12),
+                onClick = {},
+            )
+            MapClusterMarker(
+                count = 140,
+                type = null,
+                description = pluralStringResource(R.plurals.map_cluster_pins, 140, 140),
+                onClick = {},
+            )
         }
     }
 }
