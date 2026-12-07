@@ -11,7 +11,7 @@ import com.escapin.android.data.auth.GitHubAuth
 import com.escapin.android.data.auth.GitHubSignInResult
 import com.escapin.android.data.auth.GoogleSignInResult
 import com.escapin.android.data.auth.signInWithGoogle
-import com.escapin.android.ui.screens.auth.SignInScreen
+import com.escapin.android.ui.screens.auth.AuthScreen
 import com.escapin.android.ui.theme.AppTheme
 import kotlinx.coroutines.launch
 
@@ -22,13 +22,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             val scope = rememberCoroutineScope()
             AppTheme {
-                // TEMPORAIRE : écran de connexion seul, callbacks à brancher avec la navigation.
-                SignInScreen(
+                AuthScreen(
                     onSignIn = { _, _ -> },
                     onForgotPassword = {},
-                    onSignUp = {},
                     onGoogleSignIn = { scope.launch { testGoogleSignIn() } },
-                    onGitHubSignIn = { GitHubAuth.startSignIn(this, getString(R.string.github_client_id)) },
+                    onGitHubSignIn = { GitHubAuth.startSignIn(this@MainActivity, getString(R.string.github_client_id)) },
+                    onSignUp = { _, _, _ -> },
                 )
             }
         }
