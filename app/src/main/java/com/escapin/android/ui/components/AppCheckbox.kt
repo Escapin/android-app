@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import com.escapin.android.R
 import com.escapin.android.ui.theme.AppTheme
@@ -26,6 +27,7 @@ fun AppCheckbox(
     label: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    labelSize: TextStyle = AppTheme.typography.labelMedium,
 ) {
     val colors = AppTheme.colors
 
@@ -53,7 +55,7 @@ fun AppCheckbox(
         )
         Text(
             text = label,
-            style = AppTheme.typography.titleMedium,
+            style = labelSize,
             color = if (enabled) colors.ink else colors.onDisabled,
         )
     }

@@ -2,10 +2,11 @@ package com.escapin.android.ui.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
@@ -22,13 +22,15 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.escapin.android.ui.theme.AppTheme
 import com.escapin.android.ui.theme.BorderWidth
@@ -48,6 +50,7 @@ fun AppPillSwitch(
 ) {
     val colors = AppTheme.colors
     val gap = Spacing.xs
+    val density = LocalDensity.current
 
     BoxWithConstraints(
         modifier = modifier
@@ -58,17 +61,19 @@ fun AppPillSwitch(
             .selectableGroup(),
     ) {
         val segmentWidth = (maxWidth - gap * (options.size - 1)) / options.size
-        val indicatorOffset by animateDpAsState(
-            targetValue = (segmentWidth + gap) * selectedIndex,
+        val stepPx = with(density) { (segmentWidth + gap).toPx() }
+
+        val indicatorPosition by animateFloatAsState(
+            targetValue = selectedIndex.toFloat(),
             animationSpec = tween(SlideDurationMs, easing = FastOutSlowInEasing),
             label = "segmentIndicator",
         )
 
         Box(
             modifier = Modifier
-                .offset { IntOffset(indicatorOffset.roundToPx(), 0) }
                 .width(segmentWidth)
                 .fillMaxHeight()
+                .graphicsLayer { translationX = stepPx * indicatorPosition }
                 .background(colors.primary, Shapes.pill),
         )
 
@@ -80,7 +85,7 @@ fun AppPillSwitch(
                 val selected = index == selectedIndex
                 val content by animateColorAsState(
                     targetValue = if (selected) colors.onPrimary else colors.textSecondary,
-                    animationSpec = tween(SlideDurationMs),
+                    animationSpec = tween(SlideDurationMs, easing = FastOutSlowInEasing),
                     label = "segmentContent",
                 )
 
@@ -89,7 +94,13 @@ fun AppPillSwitch(
                         .weight(1f)
                         .fillMaxHeight()
                         .clip(Shapes.pill)
-                        .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(index) }),
+                        .selectable(
+                            selected = selected,
+                            role = Role.Tab,
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = { onSelect(index) },
+                        ),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
