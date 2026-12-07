@@ -27,7 +27,7 @@ class MainActivity : ComponentActivity() {
                     onForgotPassword = {},
                     onGoogleSignIn = { scope.launch { testGoogleSignIn() } },
                     onGitHubSignIn = { GitHubAuth.startSignIn(this@MainActivity, getString(R.string.github_client_id)) },
-                    onSignUp = { _, _, _ -> },
+                    onSignUp = {},
                 )
             }
         }

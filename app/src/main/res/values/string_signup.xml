@@ -10,4 +10,12 @@
     <string name="sign_up_newsletter">Recevoir par email des idées de destinations, astuces et nouveautés de l\'application (facultatif).</string>
     <string name="sign_up_next">Suivant</string>
     <string name="sign_up_submit">Créer mon compte</string>
+
+    <string name="sign_up_username_title">Plus qu\'une étape !</string>
+    <string name="sign_up_username_subtitle">Choisis l\'identifiant qui te représentera sur Escapin.</string>
+    <string name="sign_up_first_name_label">Prénom (facultatif)</string>
+    <string name="sign_up_last_name_label">Nom (facultatif)</string>
+    <string name="sign_up_username_checking">Vérification de la disponibilité…</string>
+    <string name="sign_up_username_available">Identifiant disponible</string>
+    <string name="sign_up_username_taken">Cet identifiant est déjà pris</string>
 </resources>

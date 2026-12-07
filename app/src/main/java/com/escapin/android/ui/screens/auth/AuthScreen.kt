@@ -1,6 +1,7 @@
 package com.escapin.android.ui.screens.auth
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -36,6 +37,8 @@ import com.escapin.android.R
 import com.escapin.android.ui.components.AppPillSwitch
 import com.escapin.android.ui.screens.auth.signIn.SignInForm
 import com.escapin.android.ui.screens.auth.signUp.SignUpForm
+import com.escapin.android.data.auth.SignUpRequest
+import com.escapin.android.data.auth.UsernameStatus
 import com.escapin.android.ui.theme.AppTheme
 import com.escapin.android.ui.theme.Spacing
 
@@ -50,12 +53,17 @@ fun AuthScreen(
     onForgotPassword: () -> Unit,
     onGoogleSignIn: () -> Unit,
     onGitHubSignIn: () -> Unit,
-    onSignUp: (username: String, email: String, password: String) -> Unit,
+    onSignUp: (SignUpRequest) -> Unit,
     modifier: Modifier = Modifier,
     signInLoading: Boolean = false,
     signUpLoading: Boolean = false,
+    usernameStatus: UsernameStatus = UsernameStatus.Idle,
+    onUsernameChange: (String) -> Unit = {},
 ) {
     var mode by rememberSaveable { mutableStateOf(AuthMode.SignIn) }
+
+    var usernameStep by rememberSaveable { mutableStateOf(false) }
+    val showAuthChoices = !(mode == AuthMode.SignUp && usernameStep)
 
     Column(
         modifier = modifier
@@ -67,12 +75,17 @@ fun AuthScreen(
     ) {
         AuthHeader()
 
-        AppPillSwitch(
-            options = listOf(stringResource(R.string.auth_tab_sign_in), stringResource(R.string.auth_tab_sign_up)),
-            selectedIndex = mode.ordinal,
-            onSelect = { mode = AuthMode.entries[it] },
+        AnimatedVisibility(
+            visible = showAuthChoices,
             modifier = Modifier.fillMaxWidth(NarrowWidthFraction),
-        )
+        ) {
+            AppPillSwitch(
+                options = listOf(stringResource(R.string.auth_tab_sign_in), stringResource(R.string.auth_tab_sign_up)),
+                selectedIndex = mode.ordinal,
+                onSelect = { mode = AuthMode.entries[it] },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
 
         Column(modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
             AnimatedContent(
@@ -94,27 +107,33 @@ fun AuthScreen(
                     )
                     AuthMode.SignUp -> SignUpForm(
                         onSignUp = onSignUp,
+                        usernameStep = usernameStep,
+                        onUsernameStepChange = { usernameStep = it },
+                        usernameStatus = usernameStatus,
+                        onUsernameChange = onUsernameChange,
                         loading = signUpLoading,
                     )
                 }
             }
         }
 
-        Column(
-            modifier = Modifier.collapseWithKeyboard(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            OrDivider(
-                modifier = Modifier
-                    .padding(horizontal = Spacing.xl)
-                    .padding(vertical = Spacing.m),
-            )
-            SocialSignInButtons(
-                onGoogleClick = onGoogleSignIn,
-                onGitHubClick = onGitHubSignIn,
-                modifier = Modifier.padding(horizontal = Spacing.xl),
-            )
-            Spacer(Modifier.height(Spacing.xl))
+        AnimatedVisibility(visible = showAuthChoices) {
+            Column(
+                modifier = Modifier.collapseWithKeyboard(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                OrDivider(
+                    modifier = Modifier
+                        .padding(horizontal = Spacing.xl)
+                        .padding(vertical = Spacing.m),
+                )
+                SocialSignInButtons(
+                    onGoogleClick = onGoogleSignIn,
+                    onGitHubClick = onGitHubSignIn,
+                    modifier = Modifier.padding(horizontal = Spacing.xl),
+                )
+                Spacer(Modifier.height(Spacing.xl))
+            }
         }
     }
 }
@@ -144,7 +163,7 @@ private fun AuthScreenPreview() {
             onForgotPassword = {},
             onGoogleSignIn = {},
             onGitHubSignIn = {},
-            onSignUp = { _, _, _ -> },
+            onSignUp = {},
         )
     }
 }
