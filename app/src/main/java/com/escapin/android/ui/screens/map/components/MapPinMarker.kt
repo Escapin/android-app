@@ -1,12 +1,14 @@
 package com.escapin.android.ui.screens.map.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -14,19 +16,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.escapin.android.R
 import com.escapin.android.data.map.PinType
 import com.escapin.android.ui.theme.AppTheme
 import com.escapin.android.ui.theme.Spacing
@@ -58,8 +57,6 @@ fun MapPinMarker(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val color = type.pinColor()
-    val ringColor = AppTheme.colors.primary
     val scale by animateFloatAsState(
         targetValue = if (selected) SelectedScale else 1f,
         label = "pinScale",
@@ -77,7 +74,7 @@ fun MapPinMarker(
             .semantics { contentDescription = description },
         contentAlignment = Alignment.BottomCenter,
     ) {
-        Canvas(
+        Box(
             modifier = Modifier
                 .size(PinWidth, PinHeight)
                 .graphicsLayer {
@@ -86,29 +83,20 @@ fun MapPinMarker(
                     transformOrigin = TransformOrigin(0.5f, 1f)
                 },
         ) {
-            drawPin(color = color, ringColor = ringColor)
+            Image(
+                painter = painterResource(type.pinDrawable()),
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+            )
         }
     }
 }
 
-private fun DrawScope.drawPin(color: Color, ringColor: Color) {
-    val w = size.width
-    val h = size.height
-    val r = w / 2f
-
-    val body = Path().apply {
-        moveTo(r, h)
-        cubicTo(w * 0.1f, h * 0.62f, 0f, h * 0.5f, 0f, r)
-        arcTo(Rect(0f, 0f, w, w), 180f, 180f, false)
-        cubicTo(w, h * 0.5f, w * 0.9f, h * 0.62f, r, h)
-        close()
-    }
-    drawPath(body, color)
-
-    val center = Offset(r, r)
-    drawCircle(Color.White, radius = r * 0.62f, center = center)
-    drawCircle(ringColor, radius = r * 0.42f, center = center, style = Stroke(width = r * 0.16f))
-    drawCircle(color, radius = r * 0.16f, center = center)
+@DrawableRes
+private fun PinType.pinDrawable(): Int = when (this) {
+    PinType.Mine -> R.drawable.ic_pin_mine
+    PinType.Friends -> R.drawable.ic_pin_friends
+    PinType.Custom -> R.drawable.ic_pin_custom
 }
 
 @Preview(showBackground = true, name = "Pins")
