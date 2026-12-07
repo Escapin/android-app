@@ -29,6 +29,4 @@
     <string name="sign_in_subtitle">Tes pins t’attendent là où tu les as laissés</string>
     <string name="sign_in_forgot_password">Mot de passe oublié ?</string>
     <string name="sign_in_submit">Se connecter</string>
-    <string name="sign_in_no_account">Pas encore de compte ?</string>
-    <string name="sign_in_sign_up">S’inscrire</string>
 </resources>
