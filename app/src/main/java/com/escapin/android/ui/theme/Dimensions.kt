@@ -74,4 +74,6 @@ object Sizes {
     val authHeader = 240.dp     // fond de carte en haut des écrans de connexion / inscription
     val logo = 80.dp            // hauteur du logo Escapin
     val navBar = 64.dp
-}
+    val souvenirCover = 300.dp  // photo en haut de la page détail d'un souvenir
+    val souvenirPhoto = 100.dp  // vignettes de la galerie d'un souvenir
+}
