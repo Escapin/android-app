@@ -81,4 +81,6 @@ object Sizes {
     val souvenirPhoto = 100.dp  // vignettes de la galerie d'un souvenir
     val friendThumbnail = 48.dp // photo de la dernière activité d'un ami (liste Amis)
     val headerIcon = 40.dp      // grande icône rose à droite du titre « Amis »
+
+    val cardButton = 125.dp // boutons Refuser / Accepter des cartes de demande
 }

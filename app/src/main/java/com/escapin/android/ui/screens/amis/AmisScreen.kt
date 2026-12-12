@@ -130,10 +130,7 @@ fun AmisScreen(
         when (onglet) {
             AmisOnglet.MesAmis -> mesAmisItems(
                 amis = trierParActivite(amis),
-                derniereDemande = demandes.firstOrNull(),
                 maintenant = maintenant,
-                onAccepterDemande = onAccepterDemande,
-                onRefuserDemande = onRefuserDemande,
                 onAmiClick = onAmiClick,
                 onSupprimerAmi = { idASupprimer = it.id },
             )
@@ -199,25 +196,11 @@ private fun EnvoyerDemandeButton(onClick: () -> Unit) {
 /** Onglet « Mes amis » : dernière demande reçue, puis la liste des amis. */
 private fun LazyListScope.mesAmisItems(
     amis: List<Ami>,
-    derniereDemande: DemandeAmi?,
     maintenant: Long,
-    onAccepterDemande: (DemandeAmi) -> Unit,
-    onRefuserDemande: (DemandeAmi) -> Unit,
     onAmiClick: (Ami) -> Unit,
     onSupprimerAmi: (Ami) -> Unit,
 ) {
-    if (derniereDemande != null) {
-        item(key = "demande-${derniereDemande.id}") {
-            DemandeCard(
-                demande = derniereDemande,
-                refuserLabel = stringResource(R.string.amis_refuse),
-                accepterLabel = stringResource(R.string.amis_accept),
-                onRefuser = { onRefuserDemande(derniereDemande) },
-                onAccepter = { onAccepterDemande(derniereDemande) },
-                modifier = Modifier.padding(bottom = Spacing.l),
-            )
-        }
-    }
+
 
     if (amis.isEmpty()) {
         item { EmptyText(stringResource(R.string.amis_empty_friends)) }

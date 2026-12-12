@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -23,7 +24,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+
 import com.escapin.android.R
 import com.escapin.android.data.model.Ami
 import com.escapin.android.data.model.AmisExemple
@@ -31,6 +34,7 @@ import com.escapin.android.data.model.DemandeAmi
 import com.escapin.android.data.model.DemandesExemple
 import com.escapin.android.ui.components.AppAvatar
 import com.escapin.android.ui.components.AppButton
+import com.escapin.android.ui.components.AppButtonSize
 import com.escapin.android.ui.components.AppButtonVariant
 import com.escapin.android.ui.theme.AppTheme
 import com.escapin.android.ui.theme.BorderWidth
@@ -87,17 +91,22 @@ internal fun DemandeCard(
             }
         }
         Spacer(Modifier.height(Spacing.l))
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
             AppButton(
                 text = refuserLabel,
                 onClick = onRefuser,
                 variant = AppButtonVariant.Secondary,
-                modifier = Modifier.weight(1f),
+                size = AppButtonSize.S,
+                modifier = Modifier.width(Sizes.cardButton),
             )
             AppButton(
                 text = accepterLabel,
                 onClick = onAccepter,
-                modifier = Modifier.weight(1f),
+                size = AppButtonSize.S,
+                modifier = Modifier.width(Sizes.cardButton),
             )
         }
     }
@@ -150,7 +159,8 @@ internal fun AmiRow(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        activite?.photo?.let { photo ->
+        val photo = activite?.photo
+        if (photo != null){
             AsyncImage(
                 model = photo,
                 contentDescription = null, // le texte de l'activité dit déjà de quoi il s'agit
